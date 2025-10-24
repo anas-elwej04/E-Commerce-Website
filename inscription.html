@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>NosNos.com</title>
+            <link rel="stylesheet" href="style.css">
+        </head>
+    <style>
+        
+        .registration-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background-color: #fff;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+        }
+        
+        h2 {
+            text-align: center;
+        }
+        
+        form div {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border-width: 3px;
+            border-style: solid;
+            border-radius: 3px;
+            border-color: black;
+        }
+        
+        
+        
+        
+        .radio-group {
+            display: flex;
+            align-items: center; /* Aligne verticalement les éléments au centre */
+        }
+        form div:last-child {
+            display: flex; /* Utiliser Flexbox pour aligner les boutons */
+            justify-content: space-between; /* Espacement entre les boutons */
+        }
+        
+        .radio-group input[type="radio"] {
+            margin-right: 5px; /* Espacement entre le bouton radio et le label */
+        }
+        
+        .radio-group label {
+            margin-right: 15px; /* Espacement entre les différents labels */
+        }
+        .conttxt{
+            color: black;
+        }
+        </style>
+    
+        <body>
+            <div id="nav">
+                <a href="index.html"><img src="logo.png" alt="Logo"></a>
+                <a href="index.html" style="font-size: x-large; font-weight: bold;">Accueil</a>
+                <a href="offre.html" style="font-size: x-large; font-weight: bold;">Nos Offres</a>
+                
+                <ul>
+                    <li><a href="shop.html"><img src="shop.png" style="height: 30px;"></a></li>
+                    <li><a href="inscription.html">Inscription</a></li>
+                    <li><a href="authentification.html">Se Connecter</a></li>
+                </ul>
+            </div>
+            <div class="registration-container">
+                <h2>Créer un compte</h2>
+                <form action="login.html">
+                  <div>
+                    <label for="username" class="conttxt">Nom d'utilisateur :</label>
+                    <input type="text" id="username" name="username" class="in" required placeholder="Entrez votre nom d'utilisateur">
+                  </div>
+                  <div>
+                    <label for="email" class="conttxt">Adresse e-mail :</label>
+                    <input type="email" id="email" name="email" class="in" required placeholder="Entrez votre adresse e-mail">
+                  </div>
+                  <div>
+                    <label for="password" class="conttxt">Mot de passe :</label>
+                    <input type="password" id="password" name="password" class="in" required placeholder="Entrez votre mot de passe">
+                  </div>
+                  <div>
+                    <label for="confirm_password" class="conttxt">Confirmer le mot de passe :</label>
+                    <input type="password" id="confirm_password" name="confirm_password" class="in" required placeholder="Confirmez votre mot de passe">
+                  </div>
+                  
+                  <!-- Submit Button -->
+                  <button type="submit" class="btn">S'inscrire</button>
+          
+                  <p>Déjà un compte ? <a href="login.html">Se connecter</a></p>
+                </form>
+              </div>
+        <footer>
+            <center>
+            <h1>CONTACT US</h1> <!--HERE YOU CAN ADD YOUR PERSONAL INFORMATIONS -->
+                <a href="https://www.facebook.com/anas.elwej" style="margin: 30px;"><img src="face.png" style="height: 35px;" ></a>
+                <a href="https://www.instagram.com/anas_elwej" style="margin: 30px;"><img src="insta.png" style="height: 35px;"></a>
+                <a href="https://maps.app.goo.gl/Raa6d51P3KULfkGt9" style="margin: 30px;"><img src="target.jpg" style="height: 35px;"></a>
+                <a href="https://mail.google.com/mail/u/0/" style="margin: 30px;"><img src="mail.webp" style="height: 35px;"></a></center><br>
+                <center><hr style=" color: white; width: 95%;"></center>
+            <h4 style="margin-left:80% ;margin-bottom: 20px; margin-top: 5px;">&copy; 2024 ANAS-ELWEJ Copyright</h4>
+        </footer>
+    </body>
+    </html>
+        </doctype>

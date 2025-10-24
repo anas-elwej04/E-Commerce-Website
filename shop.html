@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - NosNos.com</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <div id="nav">
+        <a href="index.html"><img src="logo.png" alt="Logo"></a>
+        <a href="index.html" style="font-size: x-large; font-weight: bold;">Accueil</a>
+        <a href="offre.html" style="font-size: x-large; font-weight: bold;">Nos Offres</a>
+
+        <ul>
+            <li><a href="shop.html"><img src="shop.png" style="height: 30px;"></a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="authentification.html">Se Connecter</a></li>
+        </ul>
+    </div>
+
+    <div class="cart-container">
+        <h1>Mon Panier</h1>
+
+        <div class="cart-items">
+            <div class="cart-item">
+                <img src="pc1.jpg" alt="Product Image">
+                <div class="item-details">
+                    <h3>PC Portable Gamer LENOVO LOQ</h3>
+                    <p>15ARP9 AMD RYZEN 7 24Go RTX 4070</p>
+                    <p class="price">Prix: 5,860.900<sup>dt</sup></p>
+                </div>
+                <div class="item-actions">
+                    <label for="quantity">Quantité:</label>
+                    <input type="number" id="quantity" value="1" min="1">
+                    <button class="remove-btn">Supprimer</button>
+                </div>
+            </div>
+
+            <div class="cart-item">
+                <img src="pc2.jpg" alt="Product Image">
+                <div class="item-details">
+                    <h3>PC Portable Gamer GIGABYTE G6</h3>
+                    <p>MF i7 13è Gén 32Go RTX 4050</p>
+                    <p class="price">Prix: 5,860.900<sup>dt</sup></p>
+                </div>
+                <div class="item-actions">
+                    <label for="quantity">Quantité:</label>
+                    <input type="number" id="quantity" value="1" min="1">
+                    <button class="remove-btn">Supprimer</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <h2>Total: 2700€</h2>
+            <button class="checkout-btn" onclick="acheter()">Acheter</button>
+        </div>
+    </div>
+
+    <footer>
+        <center>
+            <h1>CONTACT US</h1> <!--HERE YOU CAN ADD YOUR PERSONAL INFORMATIONS -->
+            <a href="https://www.facebook.com/anas.elwej" style="margin: 30px;"><img src="face.png" style="height: 35px;"></a>
+            <a href="https://www.instagram.com/anas_elwej" style="margin: 30px;"><img src="insta.png" style="height: 35px;"></a>
+            <a href="https://maps.app.goo.gl/Raa6d51P3KULfkGt9" style="margin: 30px;"><img src="target.jpg" style="height: 35px;"></a>
+        <a href="https://mail.google.com/mail/u/0/" style="margin: 30px;"><img src="mail.webp" style="height: 35px;"></a></center><br>
+        <center><hr style="color: white; width: 95%;"></center>
+        <h4 style="margin-left:80%; margin-bottom: 20px; margin-top: 5px;">&copy; 2024 ANAS-ELWEJ Copyright</h4>
+    </footer>
+</body>
+<script>
+   // Retrieve Cart from localStorage
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// Render Cart Items
+function renderCart() {
+    const cartItemsContainer = document.querySelector(".cart-items");
+    const cartSummary = document.querySelector(".cart-summary h2");
+
+    // Clear existing items
+    cartItemsContainer.innerHTML = "";
+
+    let totalPrice = 0;
+
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        totalPrice += itemTotal;
+
+        // Create cart item HTML
+        const cartItem = document.createElement("div");
+        cartItem.classList.add("cart-item");
+        cartItem.innerHTML = `
+            <img src="${item.image}" alt="${item.name}">
+            <div class="item-details">
+                <h3>${item.name}</h3>
+                <p class="price">Prix: ${item.price}dt</p>
+            </div>
+            <div class="item-actions">
+                <label for="quantity-${index}">Quantité:</label>
+                <input 
+                    type="number" 
+                    id="quantity-${index}" 
+                    value="${item.quantity}" 
+                    min="1">
+                <button class="remove-btn" data-index="${index}">Supprimer</button>
+            </div>
+        `;
+
+        // Append cart item to the container
+        cartItemsContainer.appendChild(cartItem);
+
+        // Quantity Change Listener
+        const quantityInput = cartItem.querySelector(`#quantity-${index}`);
+        quantityInput.addEventListener("change", (event) => {
+            const newQuantity = parseInt(event.target.value);
+            if (newQuantity > 0) {
+                item.quantity = newQuantity;
+                localStorage.setItem("cart", JSON.stringify(cart));
+                renderCart();
+            }
+        });
+
+        // Remove Button Listener
+        const removeBtn = cartItem.querySelector(".remove-btn");
+        removeBtn.addEventListener("click", () => {
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            renderCart();
+        });
+    });
+
+    // Update total price
+    cartSummary.textContent = `Total: ${totalPrice.toFixed(2)}dt`;
+}
+
+// Initial Render
+renderCart();
+function acheter(){
+    alert("Merci pour votre achat !");
+}
+</script>
+</html>

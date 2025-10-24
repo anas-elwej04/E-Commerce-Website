@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>NosNos.com</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+<style>
+
+.login-container {
+    max-width: 400px;
+    margin: 100px auto;
+    background-color: #fff;
+    padding: 20px 30px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    color: black;
+}
+
+h2 {
+    text-align: center;
+}
+
+form div {
+    margin-bottom: 15px;
+}
+
+label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border-width: 3px;
+    border-style: solid;
+    border-radius: 3px;
+    border-color: black;
+}
+
+input[type="submit"] {
+    width: 100%;
+    background-color: #5cb85c;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: #4cae4c;
+}
+
+    </style>
+
+
+<body>
+    <div id="nav">
+        <a href="index.html"><img src="logo.png" alt="Logo"></a>
+        <a href="index.html" style="font-size: x-large; font-weight: bold;">Accueil</a>
+        <a href="offre.html" style="font-size: x-large; font-weight: bold;">Nos Offres</a>
+        
+        <ul>
+            <li><a href="shop.html"><img src="shop.png" style="height: 30px;"></a></li>
+            <li><a href="inscription.html">Inscription</a></li>
+            <li><a href="authentification.html">Se Connecter</a></li>
+        </ul>
+    </div>
+    <div class="login-container">
+        <h2>Connexion à la plateforme</h2>
+            <div>
+                <label for="username">Nom d'utilisateur :</label>
+                <input type="text" id="username" name="username" placeholder="Entrer votre Nom d'utilisateur" required>           
+            </div>
+            <div>
+                <label for="password">Mot de passe :</label>
+                <input type="password" id="password" name="password" placeholder="Entrer votre Mot de passe" required>
+            </div>
+            <div>
+                <button id="validButton" onclick="valide()" style="background-color: black;
+                                                                                color: white;
+                                                                                padding: 10px;
+                                                                                border-radius: 3px;
+                                                                                text-decoration: none;
+                                                                                margin-top: auto;
+                                                                                width: 45%;
+                                                                                cursor: pointer;
+                                                                                margin-top: 5px;
+                                                                                text-align: center;">
+                <var> valider</Var></button>
+                <button id="inscription" onclick="inscrire()" style="background-color: black;
+                color: white;
+                padding: 10px;
+                border-radius: 3px;
+                text-decoration: none;
+                margin-top: auto;
+                width: 45%;
+                cursor: pointer;"><var>s'inscrire</var></button>
+            </div>
+    </div>
+
+    <footer>
+        <center>
+        <h1>CONTACT US</h1> <!--HERE YOU CAN ADD YOUR PERSONAL INFORMATIONS -->
+            <a href="https://www.facebook.com/anas.elwej" style="margin: 30px;"><img src="face.png" style="height: 35px;" ></a>
+            <a href="https://www.instagram.com/anas_elwej" style="margin: 30px;"><img src="insta.png" style="height: 35px;"></a>
+            <a href="https://maps.app.goo.gl/Raa6d51P3KULfkGt9" style="margin: 30px;"><img src="target.jpg" style="height: 35px;"></a>
+            <a href="https://mail.google.com/mail/u/0/" style="margin: 30px;"><img src="mail.webp" style="height: 35px;"></a></center><br>
+            <center><hr style=" color: white; width: 95%;"></center>
+        <h4 style="margin-left:80% ;margin-bottom: 20px; margin-top: 5px;">&copy; 2024 ANAS-ELWEJ Copyright</h4>
+    </footer>
+</body>
+<script>
+    function valide(){
+        const email = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+
+        document.getElementById("username").textContent = "";
+         document.getElementById("password").textContent = "";
+         if (email === "") {
+                document.getElementById("username").textContent = "L'email est obligatoire.";
+                alert("L'email est obligatoire.")
+            }
+        else{
+            window.open("index.html");
+        }
+            
+        if (password === "") {
+                document.getElementById("password").textContent = "Le mot de passe est obligatoire.";
+                alert("Le mot de passe est obligatoire.")
+        }
+        else{
+            window.open("index.html");
+        }
+    }
+
+    function inscrire(){
+        window.open("inscription.html");
+    }
+</script>
+</html>
